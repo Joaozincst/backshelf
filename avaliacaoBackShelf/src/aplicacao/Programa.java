@@ -10,7 +10,7 @@ public class Programa {
     // Dados de conexao com o PostgreSQL
     static final String URL = "jdbc:postgresql://localhost:5432/backshelf?sslmode=disable";
     static final String USUARIO = "postgres";
-    static final String SENHA = "001khayzer";
+    static final String SENHA = System.getenv("DB_SENHA") != null ? System.getenv("DB_SENHA") : "SUA_SENHA_AQUI";
 
     static Scanner sc = new Scanner(System.in);
 
@@ -51,7 +51,7 @@ public class Programa {
 
 
     static void incluir() throws SQLException {
-        System.out.print("Nome: ");
+        System.out.print("Nome do genero: ");
         String nome = sc.nextLine();
         System.out.print("Descricao: ");
         String descricao = sc.nextLine();
